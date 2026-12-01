@@ -24,6 +24,21 @@
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="vWxtaCH0qX7htNhgc0pc7RpcKVQuh9KarUvUYCUqy74" />
 <link rel="canonical" href="https://staatsbuergerschaftstest.at/">
+<link rel="alternate" hreflang="x-default" href="https://staatsbuergerschaftstest.at/">
+<link rel="alternate" hreflang="de" href="https://staatsbuergerschaftstest.at/">
+<link rel="alternate" hreflang="en" href="https://staatsbuergerschaftstest.at/?lang=en">
+<link rel="alternate" hreflang="tr" href="https://staatsbuergerschaftstest.at/?lang=tr">
+<link rel="alternate" hreflang="ro" href="https://staatsbuergerschaftstest.at/?lang=ro">
+<link rel="alternate" hreflang="pl" href="https://staatsbuergerschaftstest.at/?lang=pl">
+<link rel="alternate" hreflang="hu" href="https://staatsbuergerschaftstest.at/?lang=hu">
+<link rel="alternate" hreflang="sq" href="https://staatsbuergerschaftstest.at/?lang=sq">
+<link rel="alternate" hreflang="uk" href="https://staatsbuergerschaftstest.at/?lang=uk">
+<link rel="alternate" hreflang="ru" href="https://staatsbuergerschaftstest.at/?lang=ru">
+<link rel="alternate" hreflang="ar" href="https://staatsbuergerschaftstest.at/?lang=ar">
+<link rel="alternate" hreflang="fa" href="https://staatsbuergerschaftstest.at/?lang=fa">
+<link rel="alternate" hreflang="bs" href="https://staatsbuergerschaftstest.at/?lang=bks">
+<link rel="alternate" hreflang="hr" href="https://staatsbuergerschaftstest.at/?lang=bks">
+<link rel="alternate" hreflang="sr" href="https://staatsbuergerschaftstest.at/?lang=bks">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -35,8 +50,13 @@
   try { t = localStorage.getItem('theme'); } catch (e) {}
   if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.dataset.theme = t;
+  // Set right-to-left early for Arabic/Persian so the layout doesn't jump
+  var l = new URLSearchParams(location.search).get('lang');
+  try { l = l || localStorage.getItem('lang'); } catch (e) {}
+  if (l === 'ar' || l === 'fa') document.documentElement.dir = 'rtl';
 })();
 </script>
+<script src="i18n/strings.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,6 +112,22 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: 'Rubik'; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(fonts/rubik-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Rubik'; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(fonts/rubik-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Rubik'; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(fonts/rubik-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
 :root {
   color-scheme: light;
   --paper: #fdf3e1;
@@ -119,6 +155,7 @@
   --teal: #13a89b;
 
   --display: 'Lilita One', 'Rubik', system-ui, sans-serif;
+  --display-weight: 400;
   --radius: 18px;
   --bw: 2.5px;
   --shadow-sm: 2px 2px 0 var(--line);
@@ -163,7 +200,7 @@ a { color: inherit; }
 .app { max-width: 860px; margin: 0 auto; padding: 8px 20px 0; }
 
 /* Theme switch: sliding knob shows sun (light) or moon (dark) */
-.topbar { max-width: 860px; margin: 0 auto; padding: 16px 20px 0; display:flex; justify-content:flex-end; }
+.topbar { max-width: 860px; margin: 0 auto; padding: 16px 20px 0; display:flex; justify-content:space-between; align-items:center; gap: 12px; }
 .theme-switch {
   position:relative; width:72px; height:38px; flex:none; padding: 0 10px; cursor:pointer;
   display:flex; align-items:center; justify-content:space-between;
@@ -202,11 +239,11 @@ a { color: inherit; }
 }
 h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-weight:400; }
 .h1-main {
-  font-family: var(--display); font-size: clamp(2.3rem, 7vw, 3.6rem); line-height: 1.02; letter-spacing: .01em;
+  font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(2.3rem, 7vw, 3.6rem); line-height: 1.02; letter-spacing: .01em;
 }
 .hero-tag {
   display:inline-block; background: var(--red); color:#fff;
-  font-family: var(--display); font-size: clamp(1.9rem, 5.5vw, 2.6rem); line-height: 1.2;
+  font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(1.9rem, 5.5vw, 2.6rem); line-height: 1.2;
   padding: 2px 18px 4px; border: var(--bw) solid var(--line); border-radius: 14px;
   box-shadow: var(--shadow); transform: rotate(-2deg);
 }
@@ -226,7 +263,7 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
   width:58px; height:58px; flex:none; background:#fff; color: var(--on-bright); border: var(--bw) solid var(--line);
   border-radius: 16px; box-shadow: var(--shadow-sm); display:grid; place-items:center; transform: rotate(-6deg);
 }
-.exam-title { font-family: var(--display); font-weight: 400; font-size: 1.75rem; line-height: 1.05; }
+.exam-title { font-family: var(--display); font-weight: var(--display-weight); font-size: 1.75rem; line-height: 1.05; }
 .exam-meta { font-size: 0.85rem; font-weight: 600; margin-top: 3px; }
 .exam-desc { font-size: 0.95rem; line-height: 1.45; }
 .exam-actions { display:grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items:end; }
@@ -236,18 +273,18 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
 .select-wrap select {
   appearance:none; -webkit-appearance:none; width:100%;
   background:#fff; color: var(--on-bright); border: var(--bw) solid var(--line); border-radius: 14px;
-  box-shadow: var(--shadow-sm); padding: 11px 40px 11px 14px;
+  box-shadow: var(--shadow-sm); padding-block: 11px; padding-inline: 14px 40px;
   font: inherit; font-size: 1rem; font-weight: 600; cursor:pointer;
 }
 .select-wrap::after {
-  content:''; position:absolute; right:16px; top:50%; width:8px; height:8px; pointer-events:none;
+  content:''; position:absolute; inset-inline-end:16px; top:50%; width:8px; height:8px; pointer-events:none;
   border-right: 2.5px solid var(--on-bright); border-bottom: 2.5px solid var(--on-bright);
   transform: translateY(-70%) rotate(45deg);
 }
 
 /* Section headings */
 .section-head { margin-bottom: 18px; }
-.section-title { font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1.15; }
+.section-title { font-family: var(--display); font-weight: var(--display-weight); font-size: 2rem; line-height: 1.15; }
 .section-hint { color: var(--ink-soft); font-size: 0.95rem; }
 .group-label {
   display:inline-block; background: var(--card); border: 2px solid var(--line); border-radius: 999px;
@@ -259,14 +296,14 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
 .categories { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-bottom: 30px; }
 .categories.states { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 .cat-card {
-  position:relative; display:flex; align-items:center; gap:14px; text-align:left;
+  position:relative; display:flex; align-items:center; gap:14px; text-align:start;
   padding: 14px 16px; cursor:pointer; user-select:none;
 }
 .cat-card:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-lg); }
 .cat-card:active { transform: translate(2px,2px); box-shadow: var(--shadow-sm); }
 .cat-card.active { background: var(--yellow-soft); }
 .cat-card.active::after {
-  content:''; position:absolute; top:-12px; right:-10px; width:30px; height:30px;
+  content:''; position:absolute; top:-12px; inset-inline-end:-10px; width:30px; height:30px;
   border: var(--bw) solid var(--line); border-radius: 50%; box-shadow: var(--shadow-sm);
   background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat;
   transform: rotate(8deg);
@@ -284,7 +321,7 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
   min-width:42px; height:36px; padding: 0 8px; background:#fff; color: var(--on-bright);
   border: var(--bw) solid var(--line); border-radius: 8px;
   box-shadow: inset 0 5px 0 var(--red), inset 0 -5px 0 var(--red);
-  display:grid; place-items:center; font-family: var(--display); font-size: 1.15rem;
+  display:grid; place-items:center; font-family: var(--display); font-weight: var(--display-weight); font-size: 1.15rem;
 }
 .cat-info { display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0; }
 .cat-name { font-size: 1.05rem; font-weight: 700; line-height: 1.25; hyphens: manual; overflow-wrap: anywhere; }
@@ -340,7 +377,7 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
 /* Wrong bank + history entry */
 .wrong-bank-card { display:flex; align-items:center; gap:10px; margin-top: 22px; padding: 8px 12px 8px 8px; }
 .wb-main {
-  flex:1; display:flex; align-items:center; gap:14px; text-align:left; min-width:0;
+  flex:1; display:flex; align-items:center; gap:14px; text-align:start; min-width:0;
   background:transparent; border:0; border-radius: 12px; padding: 8px; cursor:pointer;
 }
 .wb-main:hover { background: var(--card-soft); }
@@ -362,7 +399,7 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
   font-size: 0.88rem; font-weight: 700;
 }
 .chip-yellow { background: var(--yellow); color: var(--on-bright); }
-.chip-score { margin-left:auto; background: var(--green); color:#fff; }
+.chip-score { margin-inline-start:auto; background: var(--green); color:#fff; }
 .progress-bar {
   height: 18px; background: var(--card); border: var(--bw) solid var(--line); border-radius: 999px;
   overflow:hidden; box-shadow: var(--shadow-sm); margin-bottom: 24px;
@@ -370,7 +407,7 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
 .progress-fill {
   height:100%; background-color: var(--yellow);
   background-image: repeating-linear-gradient(-45deg, transparent 0 7px, rgba(255,255,255,.45) 7px 14px);
-  border-right: var(--bw) solid var(--line);
+  border-inline-end: var(--bw) solid var(--line);
   transition: width .5s cubic-bezier(.34,1.56,.64,1);
 }
 .question-card { border-radius: 24px; box-shadow: var(--shadow-lg); padding: 26px; }
@@ -392,7 +429,7 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
 /* Options */
 .options { display:flex; flex-direction:column; gap:12px; }
 .option {
-  display:flex; align-items:center; gap:14px; width:100%; text-align:left;
+  display:flex; align-items:center; gap:14px; width:100%; text-align:start;
   padding: 12px 16px; background: var(--card-soft); border: var(--bw) solid var(--line); border-radius: 16px;
   font-size: 1rem; font-weight: 500; cursor:pointer; user-select:none;
 }
@@ -427,7 +464,7 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
   font-size: 0.95rem; font-weight: 600; line-height: 1.35;
   animation: pop-in .3s ease;
 }
-.status-word { font-family: var(--display); font-weight: 400; font-size: 1.4rem; line-height: 1; transform: rotate(-6deg); flex:none; }
+.status-word { font-family: var(--display); font-weight: var(--display-weight); font-size: 1.4rem; line-height: 1; transform: rotate(-6deg); flex:none; }
 .correct-status { background: var(--green-soft); }
 .partial-status { background: var(--yellow-soft); }
 .wrong-status { background: var(--red-soft); }
@@ -440,10 +477,10 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
 }
 .score-circle svg { position:absolute; inset:0; width:100%; height:100%; }
 .ring-progress { transition: stroke-dashoffset 1s ease; }
-.score-num { position:relative; font-family: var(--display); font-size: 2.4rem; line-height: 1; }
+.score-num { position:relative; font-family: var(--display); font-weight: var(--display-weight); font-size: 2.4rem; line-height: 1; }
 .score-label { position:relative; font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); }
 .results-stamp {
-  display:inline-block; font-family: var(--display); font-size: 2rem; line-height: 1.15;
+  display:inline-block; font-family: var(--display); font-weight: var(--display-weight); font-size: 2rem; line-height: 1.15;
   padding: 4px 20px 6px; color:#fff; border: var(--bw) solid var(--line); border-radius: 14px;
   box-shadow: var(--shadow); transform: rotate(-2deg); margin-bottom: 14px;
 }
@@ -459,27 +496,27 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
 .stat.green { background: var(--green-soft); }
 .stat.gold { background: var(--yellow-soft); }
 .stat.red { background: var(--red-soft); }
-.stat-num { font-family: var(--display); font-size: 1.9rem; line-height: 1.1; }
+.stat-num { font-family: var(--display); font-weight: var(--display-weight); font-size: 1.9rem; line-height: 1.1; }
 .stat-label { font-size: 0.74rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
 
-.topic-scores-section { display:grid; gap: 12px; margin: 6px 0 26px; text-align:left; }
+.topic-scores-section { display:grid; gap: 12px; margin: 6px 0 26px; text-align:start; }
 .topic-score-row { display:flex; align-items:center; gap: 12px; }
 .topic-score-row .q-category { flex:none; min-width: 112px; text-align:center; }
 .topic-score-bar-wrap { flex:1; height: 16px; background: var(--card-soft); border: 2px solid var(--line); border-radius: 999px; overflow:hidden; }
-.topic-score-bar { height:100%; border-right: 2px solid var(--line); transition: width .8s ease; }
+.topic-score-bar { height:100%; border-inline-end: 2px solid var(--line); transition: width .8s ease; }
 .topic-score-bar.pass { background: var(--green); }
 .topic-score-bar.fail { background: var(--red); }
-.topic-score-val { min-width: 54px; text-align:right; font-weight: 700; }
+.topic-score-val { min-width: 54px; text-align:end; font-weight: 700; }
 .topic-score-val.pass { color: var(--green-ink); }
 .topic-score-val.fail { color: var(--red-ink); }
 
 /* Review list */
-.section-h3 { font-family: var(--display); font-weight: 400; font-size: 1.5rem; margin: 36px 0 16px; }
-.review-item { padding: 16px 18px; margin-bottom: 14px; text-align:left; }
+.section-h3 { font-family: var(--display); font-weight: var(--display-weight); font-size: 1.5rem; margin: 36px 0 16px; }
+.review-item { padding: 16px 18px; margin-bottom: 14px; text-align:start; }
 .review-q { font-weight: 600; line-height: 1.5; margin-bottom: 10px; }
-.review-q .q-category { margin-right: 8px; vertical-align: 2px; font-size: 0.66rem; }
+.review-q .q-category { margin-inline-end: 8px; vertical-align: 2px; font-size: 0.66rem; }
 .status-icon {
-  display:inline-grid; place-items:center; width:24px; height:24px; margin-right: 8px; vertical-align: -5px;
+  display:inline-grid; place-items:center; width:24px; height:24px; margin-inline-end: 8px; vertical-align: -5px;
   border: 2px solid var(--line); border-radius: 50%; font-size: 0.75rem; font-weight: 800; color:#fff;
 }
 .status-icon.correct { background: var(--green); }
@@ -493,10 +530,10 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
 
 /* History */
 .page-head { display:flex; align-items:center; gap:14px; margin: 8px 0 24px; }
-.page-title { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 1.1; display:block; }
+.page-title { font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(1.9rem, 5vw, 2.5rem); line-height: 1.1; display:block; }
 .page-title.sm { font-size: 1.6rem; }
 .page-sub { color: var(--ink-soft); font-size: 0.9rem; }
-.hist-item { display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding: 12px 16px; margin-bottom: 14px; cursor:pointer; }
+.hist-item { display:flex; align-items:center; gap:14px; width:100%; text-align:start; padding: 12px 16px; margin-bottom: 14px; cursor:pointer; }
 .hist-item:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-lg); }
 .hist-badge { padding: 3px 10px; border: 2px solid var(--line); border-radius: 999px; font-size: 0.76rem; font-weight: 700; color:#fff; white-space: nowrap; }
 .hist-badge.pass { background: var(--green); }
@@ -504,15 +541,15 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
 .hist-score { font-size: 0.88rem; font-weight: 700; white-space: nowrap; }
 .chev { color: var(--ink-soft); }
 .empty-text { color: var(--ink-soft); margin-bottom: 20px; }
-.summary-big { font-family: var(--display); font-size: 2.4rem; line-height: 1.1; margin-bottom: 10px; }
+.summary-big { font-family: var(--display); font-weight: var(--display-weight); font-size: 2.4rem; line-height: 1.1; margin-bottom: 10px; }
 
 /* Legal */
 .legal-card { padding: 26px; border-radius: 22px; }
-.legal-card h2 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; margin: 30px 0 8px; }
+.legal-card h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: 1.6rem; margin: 30px 0 8px; }
 .legal-card h2:first-child { margin-top: 0; }
 .legal-card h3 { font-size: 1.02rem; font-weight: 700; margin: 18px 0 4px; }
 .legal-card p, .legal-card li { font-size: 0.95rem; color: var(--ink); }
-.legal-card ul { padding-left: 20px; }
+.legal-card ul { padding-inline-start: 20px; }
 .legal-card .btn { margin-top: 12px; }
 .callout {
   margin: 4px 0 6px; padding: 12px 16px; background: var(--green-soft);
@@ -531,6 +568,45 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
 .about-item p { font-size: 0.92rem; color: var(--ink-soft); }
 body:not([data-screen="home"]) .about { display:none; }
 
+/* Languages: Lilita One has no Cyrillic/Arabic, so those use heavy Rubik for headings */
+:root[lang="ru"], :root[lang="uk"], :root[lang="ar"], :root[lang="fa"] {
+  --display: 'Rubik', system-ui, sans-serif; --display-weight: 800;
+}
+/* Arabic script must not be letter-spaced (it breaks the joined letters) */
+:root[lang="ar"] *, :root[lang="fa"] * { letter-spacing: 0 !important; }
+[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip: rect(0 0 0 0); white-space:nowrap; }
+.lang-picker { position:relative; display:inline-flex; align-items:center; min-width:0; }
+.lang-picker .icon { position:absolute; inset-inline-start: 12px; pointer-events:none; color: var(--ink-soft); }
+.lang-picker select {
+  appearance:none; -webkit-appearance:none; max-width: 220px; min-height: 38px;
+  padding-block: 6px; padding-inline: 36px 32px; cursor:pointer;
+  background: var(--card-soft); color: var(--ink); font: inherit; font-size: 0.9rem; font-weight: 600;
+  border: var(--bw) solid var(--line); border-radius: 999px; box-shadow: var(--shadow-sm);
+}
+.lang-picker::after {
+  content:''; position:absolute; inset-inline-end: 14px; top: 50%; width:7px; height:7px; pointer-events:none;
+  border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink);
+  transform: translateY(-70%) rotate(45deg);
+}
+.trans-toggle {
+  margin-inline-start: auto; display:inline-flex; align-items:center; gap:6px; min-height: 32px; padding: 3px 12px;
+  background: var(--card-soft); color: var(--ink); border: 2px solid var(--line); border-radius: 999px;
+  font-size: 0.78rem; font-weight: 700; cursor:pointer;
+}
+.trans-toggle[aria-pressed="true"] { background: var(--blue-soft); }
+.q-text + .q-trans { margin-top: -12px; }
+.q-trans {
+  margin-bottom: 6px; padding: 8px 12px; background: var(--blue-soft); border-radius: 12px;
+  font-size: 1rem; font-weight: 500; line-height: 1.45;
+}
+.q-trans.sm { font-size: 0.88rem; margin: -4px 0 8px; }
+.trans-note { font-size: 0.75rem; color: var(--ink-soft); margin-bottom: 18px; }
+.opt-body { display:flex; flex-direction:column; gap: 2px; min-width:0; }
+.opt-trans { font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); line-height: 1.35; }
+.review-answer .opt-trans { display:block; }
+.lang-note { margin-bottom: 18px; }
+
 /* Footer */
 .site-footer { margin-top: 80px; padding: 40px 20px 48px; text-align:center; border-top: var(--bw) dashed var(--ink-soft); }
 .kaiserschmarrn-card {
@@ -540,10 +616,10 @@ body:not([data-screen="home"]) .about { display:none; }
 }
 .thanks-sticker {
   position:absolute; top:-16px; left: 50%; translate: -50% 0; rotate: -6deg;
-  background: var(--red); color:#fff; font-family: var(--display); font-size: 1.1rem;
+  background: var(--red); color:#fff; font-family: var(--display); font-weight: var(--display-weight); font-size: 1.1rem;
   padding: 2px 14px 3px; border: var(--bw) solid var(--line); border-radius: 999px; box-shadow: var(--shadow-sm);
 }
-.kaiserschmarrn-title { font-family: var(--display); font-size: 1.5rem; line-height: 1.15; }
+.kaiserschmarrn-title { font-family: var(--display); font-weight: var(--display-weight); font-size: 1.5rem; line-height: 1.15; }
 .kaiserschmarrn-sub { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.5; }
 .footer-links { display:flex; gap: 12px; flex-wrap:wrap; justify-content:center; margin-top: 4px; }
 .footer-link {
@@ -558,7 +634,7 @@ body:not([data-screen="home"]) .about { display:none; }
 .footer-legal a { font-weight: 700; font-size: 0.9rem; text-underline-offset: 3px; }
 .footer-credits { margin-top: 10px; font-size: 0.84rem; color: var(--ink-soft); }
 .at-flag {
-  display:inline-block; width:18px; height:12px; margin-left: 4px; vertical-align: -1px;
+  display:inline-block; width:18px; height:12px; margin-inline-start: 4px; vertical-align: -1px;
   border: 1.5px solid var(--line); border-radius: 2px;
   background: linear-gradient(var(--red) 33.3%, #fff 0 66.6%, var(--red) 0);
 }
@@ -589,26 +665,44 @@ body:not([data-screen="home"]) .about { display:none; }
 </head>
 <body>
 <div class="topbar">
-  <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Dunkelmodus" onclick="toggleTheme()">
+  <label class="lang-picker">
+    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+    <span class="sr-only" data-i18n="langLabel">Sprache</span>
+    <select id="lang-select" onchange="setLang(this.value)">
+      <option value="de" lang="de">Deutsch</option>
+      <option value="en" lang="en">English</option>
+      <option value="tr" lang="tr">Türkçe</option>
+      <option value="bks" lang="bs">Bosanski / Hrvatski / Srpski</option>
+      <option value="ro" lang="ro">Română</option>
+      <option value="pl" lang="pl">Polski</option>
+      <option value="hu" lang="hu">Magyar</option>
+      <option value="sq" lang="sq">Shqip</option>
+      <option value="uk" lang="uk">Українська</option>
+      <option value="ru" lang="ru">Русский</option>
+      <option value="ar" lang="ar">العربية</option>
+      <option value="fa" lang="fa">فارسی / دری</option>
+    </select>
+  </label>
+  <button type="button" class="theme-switch" id="theme-switch" dir="ltr" role="switch" aria-checked="false" aria-label="Dunkelmodus" data-i18n-aria="darkMode" onclick="toggleTheme()">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M6.3 6.3L4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     <span class="theme-switch-knob"><svg class="i-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M6.3 6.3L4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg><svg class="i-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>
   </button>
 </div>
 <div class="app" id="app"></div>
 <section class="about" aria-labelledby="about-title">
-  <h2 class="section-title" id="about-title">So läuft die Staatsbürgerschaftsprüfung ab</h2>
+  <h2 class="section-title" id="about-title" data-i18n="about_title">So läuft die Staatsbürgerschaftsprüfung ab</h2>
   <div class="about-grid">
     <div class="about-item">
-      <h3>18 Fragen, 3 Teilgebiete</h3>
-      <p>Je 6 Fragen zur Geschichte Österreichs, zur demokratischen Ordnung und zu deinem Bundesland. Manche Fragen haben mehrere richtige Antworten.</p>
+      <h3 data-i18n="about1_h">18 Fragen, 3 Teilgebiete</h3>
+      <p data-i18n="about1_p">Je 6 Fragen zur Geschichte Österreichs, zur demokratischen Ordnung und zu deinem Bundesland. Manche Fragen haben mehrere richtige Antworten.</p>
     </div>
     <div class="about-item">
-      <h3>Wann hat man bestanden?</h3>
-      <p>Mit mindestens 12 Punkten insgesamt oder mindestens der Hälfte der Punkte in jedem der drei Teilgebiete. Teilweise richtige Antworten zählen, solange keine falsche Option angekreuzt ist.</p>
+      <h3 data-i18n="about2_h">Wann hat man bestanden?</h3>
+      <p data-i18n="about2_p">Mit mindestens 12 Punkten insgesamt oder mindestens der Hälfte der Punkte in jedem der drei Teilgebiete. Teilweise richtige Antworten zählen, solange keine falsche Option angekreuzt ist.</p>
     </div>
     <div class="about-item">
-      <h3>Alle Fragen, alle Bundesländer</h3>
-      <p>Über 600 Fragen für Wien, Niederösterreich, Burgenland, Oberösterreich, Steiermark, Kärnten, Salzburg, Tirol und Vorarlberg – kostenlos, ohne Anmeldung und ohne Werbung.</p>
+      <h3 data-i18n="about3_h">Alle Fragen, alle Bundesländer</h3>
+      <p data-i18n="about3_p">Über 600 Fragen für Wien, Niederösterreich, Burgenland, Oberösterreich, Steiermark, Kärnten, Salzburg, Tirol und Vorarlberg – kostenlos, ohne Anmeldung und ohne Werbung.</p>
     </div>
   </div>
 </section>
@@ -1408,7 +1502,7 @@ function startQuiz() {
     ));
   } else if(state.mode === 'review') {
     qs = shuffle(loadWrongBank());
-    if(qs.length === 0) { alert('Noch keine falsch beantworteten Fragen gespeichert!'); return; }
+    if(qs.length === 0) { alert(t('noWrong')); return; }
   } else {
     qs = ALL_QUESTIONS.filter(q => state.selectedCats.includes(q.cat));
     if(state.mode === 'shuffle') qs = shuffle(qs);
@@ -1425,7 +1519,7 @@ function setExamBundesland(bl) { state.examBundesland = bl; render(); }
 
 function startReview() {
   const bank = loadWrongBank();
-  if(bank.length === 0) { alert('Noch keine falsch beantworteten Fragen gespeichert!'); return; }
+  if(bank.length === 0) { alert(t('noWrong')); return; }
   state.mode = 'review'; startQuiz();
 }
 
@@ -1488,6 +1582,69 @@ function getCatClass(cat) {
 }
 
 // ============================================================
+// LANGUAGES
+// ============================================================
+const SITE_URL = 'https://staatsbuergerschaftstest.at/';
+const SOURCE_LINK = '<a href="https://staatsbuergerschaft.com/" target="_blank" rel="noopener">staatsbuergerschaft.com</a>';
+let lang = 'de';
+let questionTr = {};   // German question/option text -> translation in the current language
+let showTranslation = true;
+try { showTranslation = localStorage.getItem('showTranslation') !== '0'; } catch(e) {}
+
+function t(key, vars) {
+  let s = STRINGS[lang][key] ?? STRINGS.de[key] ?? key;
+  if(vars) for(const k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  return s;
+}
+// Topics are translated; Bundesländer keep their official German names
+function catName(cat) { return cat === 'Geschichte' || cat === 'Demokratie' ? t('topic_' + cat) : cat; }
+function hasTranslations() { return lang !== 'de' && Object.keys(questionTr).length > 0; }
+function trText(text) { return hasTranslations() && showTranslation ? questionTr[text] : undefined; }
+function langMeta() { return LANGS.find(l => l.code === lang); }
+
+function applyLangToDocument() {
+  const meta = langMeta();
+  const href = lang === 'de' ? SITE_URL : SITE_URL + '?lang=' + lang;
+  document.documentElement.lang = meta.htmlLang;
+  document.documentElement.dir = meta.dir;
+  document.title = t('pageTitle');
+  document.querySelector('meta[name="description"]').setAttribute('content', t('pageDesc'));
+  document.querySelector('link[rel="canonical"]').setAttribute('href', href);
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n, { link: SOURCE_LINK }); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  document.getElementById('lang-select').value = lang;
+}
+
+async function loadQuestionTranslations(code) {
+  questionTr = {};
+  if(code === 'de') return;
+  try {
+    const res = await fetch('i18n/questions/' + code + '.json');
+    if(!res.ok) return;
+    const data = await res.json();
+    if(lang === code) { questionTr = data; render(); }
+  } catch(e) { /* offline or opened from file:// – the helper just stays hidden */ }
+}
+
+function setLang(code) {
+  lang = STRINGS[code] ? code : 'de';
+  try { localStorage.setItem('lang', lang); } catch(e) {}
+  const params = new URLSearchParams(location.search);
+  if(lang === 'de') params.delete('lang'); else params.set('lang', lang);
+  const qs = params.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  applyLangToDocument();
+  render();
+  loadQuestionTranslations(lang);
+}
+
+function toggleTranslation() {
+  showTranslation = !showTranslation;
+  try { localStorage.setItem('showTranslation', showTranslation ? '1' : '0'); } catch(e) {}
+  render();
+}
+
+// ============================================================
 // RENDER
 // ============================================================
 const ICONS = {
@@ -1504,20 +1661,19 @@ const ICONS = {
   shuffle: '<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  translate: '<path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.8 3.5-3.3 6.5-6.5 8"/><path d="M13 20l3.5-8 3.5 8M14.3 17.5h4.4"/>',
 };
+// Direction-bearing icons are mirrored in right-to-left languages
+const FLIP_ICONS = ['arrow', 'back', 'chev'];
 function icon(name, size = 24) {
-  return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+  const cls = FLIP_ICONS.includes(name) ? 'icon flip-rtl' : 'icon';
+  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 }
 
-const TOPICS = [
-  { cat:'Wien', sub:'Fragen über Wien' },
-  { cat:'Geschichte', sub:'Geschichte Österreichs' },
-  { cat:'Demokratie', sub:'Demokratie Österreichs' },
-];
+const TOPICS = ['Wien', 'Geschichte', 'Demokratie'];
 const BUNDESLAENDER = ['Niederösterreich','Burgenland','Oberösterreich','Steiermark','Kärnten','Salzburg','Tirol','Vorarlberg'];
 // Letters from Austrian number plates
 const PLATE_CODES = { Niederösterreich:'N', Burgenland:'B', Oberösterreich:'O', Steiermark:'St', Kärnten:'K', Salzburg:'S', Tirol:'T', Vorarlberg:'V' };
-const MODE_LABELS = { exam:'Prüfungssimulation', all:'Übungstest', shuffle:'Zufälliger Test', review:'Wiederholung' };
 const MODE_ICONS = { exam:'exam', all:'list', shuffle:'shuffle', review:'loop' };
 
 function countCat(cat) { return ALL_QUESTIONS.filter(q => q.cat === cat).length; }
@@ -1541,12 +1697,13 @@ function render() {
 
 function catCardHTML(cat, visual, sub, extraClass = '') {
   const active = state.selectedCats.includes(cat);
+  const name = lang === 'de' ? cat.replace('österreich', '&shy;österreich') : catName(cat);
   return `<button type="button" class="cat-card ${extraClass} ${active?'active':''}" aria-pressed="${active}" onclick="toggleCat('${cat}')">
     ${visual}
     <span class="cat-info">
-      <span class="cat-name">${cat.replace('österreich', '&shy;österreich')}</span>
+      <span class="cat-name">${name}</span>
       ${sub ? `<span class="cat-sub">${sub}</span>` : ''}
-      <span class="cat-badge ${getCatClass(cat)}">${countCat(cat)} Fragen</span>
+      <span class="cat-badge ${getCatClass(cat)}">${t('nQuestions', { n: countCat(cat) })}</span>
     </span>
   </button>`;
 }
@@ -1557,8 +1714,8 @@ function renderHome() {
   const history = loadHistory();
   const practiceMode = state.mode === 'shuffle' ? 'shuffle' : 'all';
 
-  const topicCards = TOPICS.map(t =>
-    catCardHTML(t.cat, `<span class="cat-icon ${getCatClass(t.cat)}">${icon(getCatClass(t.cat), 28)}</span>`, t.sub)
+  const topicCards = TOPICS.map(cat =>
+    catCardHTML(cat, `<span class="cat-icon ${getCatClass(cat)}">${icon(getCatClass(cat), 28)}</span>`, t('topic_' + cat + '_sub'))
   ).join('');
   const blCards = BUNDESLAENDER.map(bl =>
     catCardHTML(bl, `<span class="plate" aria-hidden="true">${PLATE_CODES[bl]}</span>`, '', 'state')
@@ -1566,23 +1723,23 @@ function renderHome() {
 
   return `
     <header class="hero">
-      <span class="sticker">Übungstest</span>
-      <h1><span class="h1-main">Staatsbürger&shy;schafts&shy;prüfung</span> <span class="hero-tag">Österreich</span></h1>
-      <p class="subtitle">Alle Fragen von <a href="https://staatsbuergerschaft.com/" target="_blank" rel="noopener">staatsbuergerschaft.com</a> · alle 9 Bundesländer</p>
+      <span class="sticker">${t('heroSticker')}</span>
+      <h1><span class="h1-main">${t('heroTitle')}</span> <span class="hero-tag">${t('heroTag')}</span></h1>
+      <p class="subtitle">${t('heroSub', { link: SOURCE_LINK })}</p>
     </header>
 
     <section class="exam-card" aria-labelledby="exam-title">
       <div class="exam-head">
         <span class="exam-icon">${icon('exam', 30)}</span>
         <div>
-          <h2 class="exam-title" id="exam-title">Prüfungs&shy;simulation</h2>
-          <p class="exam-meta">18 Fragen · Offizielle Bestehensbedingungen</p>
+          <h2 class="exam-title" id="exam-title">${t('examTitle')}</h2>
+          <p class="exam-meta">${t('examMeta')}</p>
         </div>
       </div>
-      <p class="exam-desc">Geschichte + Demokratie + dein Bundesland – je 6 Fragen, genau wie bei der echten Prüfung.</p>
+      <p class="exam-desc">${t('examDesc')}</p>
       <div class="exam-actions">
         <label class="field">
-          <span class="field-label">Bundesland</span>
+          <span class="field-label">${t('fieldState')}</span>
           <span class="select-wrap">
             <select onchange="setExamBundesland(this.value)">
               ${['Wien', ...BUNDESLAENDER].map(bl =>
@@ -1591,26 +1748,26 @@ function renderHome() {
             </select>
           </span>
         </label>
-        <button type="button" class="btn btn-dark" onclick="startExam()">Prüfung starten ${icon('arrow', 20)}</button>
+        <button type="button" class="btn btn-dark" onclick="startExam()">${t('examStart')} ${icon('arrow', 20)}</button>
       </div>
     </section>
 
     <div class="section-head">
-      <h2 class="section-title">Freies Üben</h2>
-      <p class="section-hint">Themen zum freien Üben wählen – mehrere gleichzeitig möglich.</p>
+      <h2 class="section-title">${t('practiceTitle')}</h2>
+      <p class="section-hint">${t('practiceHint')}</p>
     </div>
-    <div class="group-label">Pflichtthemen (alle Bundesländer)</div>
+    <div class="group-label">${t('groupTopics')}</div>
     <div class="categories">${topicCards}</div>
-    <div class="group-label">Bundesländer-Fragen</div>
+    <div class="group-label">${t('groupStates')}</div>
     <div class="categories states">${blCards}</div>
 
     <div class="start-panel">
-      <div class="modes" role="group" aria-label="Reihenfolge der Fragen">
-        <button type="button" class="mode-btn ${practiceMode==='all'?'active':''}" aria-pressed="${practiceMode==='all'}" onclick="setMode('all')">${icon('list', 18)} Der Reihe nach</button>
-        <button type="button" class="mode-btn ${practiceMode==='shuffle'?'active':''}" aria-pressed="${practiceMode==='shuffle'}" onclick="setMode('shuffle')">${icon('shuffle', 18)} Zufällig gemischt</button>
+      <div class="modes" role="group" aria-label="${t('modesLabel')}">
+        <button type="button" class="mode-btn ${practiceMode==='all'?'active':''}" aria-pressed="${practiceMode==='all'}" onclick="setMode('all')">${icon('list', 18)} ${t('modeOrder')}</button>
+        <button type="button" class="mode-btn ${practiceMode==='shuffle'?'active':''}" aria-pressed="${practiceMode==='shuffle'}" onclick="setMode('shuffle')">${icon('shuffle', 18)} ${t('modeShuffle')}</button>
       </div>
       <button type="button" class="btn btn-primary btn-lg" ${state.selectedCats.length===0?'disabled':''} onclick="startPractice()">
-        ${state.selectedCats.length ? `Übungstest starten · ${total} Fragen` : 'Erst ein Thema wählen'}
+        ${state.selectedCats.length ? t('startPractice', { n: total }) : t('pickTopic')}
       </button>
     </div>
 
@@ -1619,16 +1776,16 @@ function renderHome() {
       <button type="button" class="wb-main" onclick="startReview()">
         <span class="mini-icon review">${icon('loop', 22)}</span>
         <span class="grow">
-          <span class="wb-title">Fehler-Training</span>
-          <span class="meta">${wrongBank.length} Fragen aus früheren Tests zum Nachlernen</span>
+          <span class="wb-title">${t('wrongTitle')}</span>
+          <span class="meta">${t('wrongSub', { n: wrongBank.length })}</span>
         </span>
         ${icon('arrow', 22)}
       </button>
-      <button type="button" class="btn btn-sm" aria-label="Fehlerspeicher löschen" onclick="if(confirm('Fehlerspeicher löschen?')){clearWrongBank();}">${icon('x', 16)}</button>
+      <button type="button" class="btn btn-sm" aria-label="${t('wrongClear')}" onclick="if(confirm(t('confirmWrongClear'))){clearWrongBank();}">${icon('x', 16)}</button>
     </div>` : ''}
 
     ${history.length > 0 ? `
-    <button type="button" class="btn btn-block history-btn" onclick="showHistory()">${icon('chart', 20)} Testergebnisse ansehen (${history.length})</button>` : ''}
+    <button type="button" class="btn btn-block history-btn" onclick="showHistory()">${icon('chart', 20)} ${t('historyBtn', { n: history.length })}</button>` : ''}
   `;
 }
 
@@ -1637,6 +1794,7 @@ function renderQuiz() {
   const isMulti = q.ans.length > 1;
   const pct = (state.currentQ / state.questions.length * 100);
   const letters = 'ABCDEFGH';
+  const qTr = trText(q.q);
 
   const optsHTML = q.opts.map((opt,i) => {
     let cls = 'option';
@@ -1648,49 +1806,58 @@ function renderQuiz() {
     } else {
       if(state.selected.includes(i)) cls += ' selected';
     }
+    const optTr = trText(opt);
     return `<button type="button" class="${cls}" onclick="toggleOption(${i})" ${state.answered?'disabled':''} aria-pressed="${state.selected.includes(i)}">
       <span class="check">${letters[i]}</span>
-      <span class="opt-text">${opt}</span>
+      <span class="opt-body">
+        <span class="opt-text" lang="de" dir="auto">${opt}</span>
+        ${optTr ? `<span class="opt-trans" dir="auto">${optTr}</span>` : ''}
+      </span>
     </button>`;
   }).join('');
 
   let statusBadge = '';
   if(state.answered) {
     const ev = evaluateAnswer(q, state.selected);
-    if(ev.status === 'correct') statusBadge = `<div class="answer-status correct-status" role="status"><span class="status-word">Super!</span><span>Richtig – 1 Punkt</span></div>`;
-    else if(ev.status === 'partial') statusBadge = `<div class="answer-status partial-status" role="status"><span class="status-word">Fast!</span><span>Teilweise richtig – 1 Punkt (keine falsche Auswahl getroffen)</span></div>`;
-    else statusBadge = `<div class="answer-status wrong-status" role="status"><span class="status-word">Hoppla!</span><span>Falsch – 0 Punkte</span></div>`;
+    if(ev.status === 'correct') statusBadge = `<div class="answer-status correct-status" role="status"><span class="status-word">${t('wordCorrect')}</span><span>${t('msgCorrect')}</span></div>`;
+    else if(ev.status === 'partial') statusBadge = `<div class="answer-status partial-status" role="status"><span class="status-word">${t('wordPartial')}</span><span>${t('msgPartial')}</span></div>`;
+    else statusBadge = `<div class="answer-status wrong-status" role="status"><span class="status-word">${t('wordWrong')}</span><span>${t('msgWrong')}</span></div>`;
   }
 
-  const modeTag = state.mode === 'exam' ? `<span class="chip chip-yellow">Prüfung</span>`
-    : state.mode === 'review' ? `<span class="chip chip-yellow">Wiederholung</span>`
+  const modeTag = state.mode === 'exam' ? `<span class="chip chip-yellow">${t('tagExam')}</span>`
+    : state.mode === 'review' ? `<span class="chip chip-yellow">${t('tagReview')}</span>`
+    : '';
+  const transToggle = hasTranslations()
+    ? `<button type="button" class="trans-toggle" aria-pressed="${showTranslation}" onclick="toggleTranslation()">${icon('translate', 16)} ${t(showTranslation ? 'transHide' : 'transShow')}</button>`
     : '';
 
   return `
     <div class="quiz-top">
-      <button type="button" class="btn-icon-sq" onclick="goHome()" aria-label="Zurück zur Startseite">${icon('back', 20)}</button>
-      <span class="chip">Frage ${state.currentQ+1} / ${state.questions.length}</span>
+      <button type="button" class="btn-icon-sq" onclick="goHome()" aria-label="${t('backHome')}">${icon('back', 20)}</button>
+      <span class="chip">${t('questionOf', { i: state.currentQ + 1, n: state.questions.length })}</span>
       ${modeTag}
-      <span class="chip chip-score">${state.score} Pkt</span>
+      <span class="chip chip-score">${t('pts', { n: state.score })}</span>
     </div>
-    <div class="progress-bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="${state.questions.length}" aria-valuenow="${state.currentQ}">
+    <div class="progress-bar" role="progressbar" aria-label="${t('progress')}" aria-valuemin="0" aria-valuemax="${state.questions.length}" aria-valuenow="${state.currentQ}">
       <div class="progress-fill" style="width:${pct}%"></div>
     </div>
 
     <div class="question-card">
       <div class="q-head">
-        <span class="q-category ${getCatClass(q.cat)}">${q.cat}</span>
-        ${isMulti ? '<span class="q-multi-hint">Mehrere Antworten möglich!</span>' : ''}
+        <span class="q-category ${getCatClass(q.cat)}">${catName(q.cat)}</span>
+        ${isMulti ? `<span class="q-multi-hint">${t('multiHint')}</span>` : ''}
+        ${transToggle}
       </div>
-      <div class="q-text">${q.q}</div>
+      <div class="q-text" lang="de" dir="auto">${q.q}</div>
+      ${qTr ? `<div class="q-trans" dir="auto">${qTr}</div><p class="trans-note">${t('transNote')}</p>` : ''}
       <div class="options">${optsHTML}</div>
       ${statusBadge}
     </div>
 
     <div class="btn-row">
       ${!state.answered
-        ? `<button type="button" class="btn btn-primary btn-lg" ${state.selected.length===0?'disabled':''} onclick="checkAnswer()">Prüfen</button>`
-        : `<button type="button" class="btn btn-primary btn-lg" onclick="nextQuestion()">${state.currentQ < state.questions.length-1 ? `Nächste Frage ${icon('arrow', 20)}` : 'Ergebnis anzeigen'}</button>`}
+        ? `<button type="button" class="btn btn-primary btn-lg" ${state.selected.length===0?'disabled':''} onclick="checkAnswer()">${t('check')}</button>`
+        : `<button type="button" class="btn btn-primary btn-lg" onclick="nextQuestion()">${state.currentQ < state.questions.length-1 ? `${t('next')} ${icon('arrow', 20)}` : t('showResult')}</button>`}
     </div>
   `;
 }
@@ -1715,7 +1882,7 @@ function topicRowsHTML(r, cats) {
     if(!ts) return '';
     const ok = ts.pct >= 0.5 ? 'pass' : 'fail';
     return `<div class="topic-score-row">
-      <span class="q-category ${getCatClass(cat)}">${cat}</span>
+      <span class="q-category ${getCatClass(cat)}">${catName(cat)}</span>
       <div class="topic-score-bar-wrap"><div class="topic-score-bar ${ok}" style="width:${ts.pct*100}%"></div></div>
       <span class="topic-score-val ${ok}">${ts.score}/6 ${ok==='pass'?'✓':'✗'}</span>
     </div>`;
@@ -1724,22 +1891,28 @@ function topicRowsHTML(r, cats) {
 
 function statsHTML(correct, partial, wrong, total) {
   return `<div class="stats-row">
-    <div class="stat green"><div class="stat-num">${correct}</div><div class="stat-label">Richtig</div></div>
-    <div class="stat gold"><div class="stat-num">${partial}</div><div class="stat-label">Teilweise</div></div>
-    <div class="stat red"><div class="stat-num">${wrong}</div><div class="stat-label">Falsch</div></div>
-    ${total !== undefined ? `<div class="stat"><div class="stat-num">${total}</div><div class="stat-label">Gesamt</div></div>` : ''}
+    <div class="stat green"><div class="stat-num">${correct}</div><div class="stat-label">${t('statCorrect')}</div></div>
+    <div class="stat gold"><div class="stat-num">${partial}</div><div class="stat-label">${t('statPartial')}</div></div>
+    <div class="stat red"><div class="stat-num">${wrong}</div><div class="stat-label">${t('statWrong')}</div></div>
+    ${total !== undefined ? `<div class="stat"><div class="stat-num">${total}</div><div class="stat-label">${t('statTotal')}</div></div>` : ''}
   </div>`;
 }
 
 function reviewItemHTML(q, a) {
   const sel = a.selected || [];
   const status = a.status || 'wrong';
-  const correctOpts = q.ans.map(i => `<div class="review-answer correct-ans">✓ ${q.opts[i]}</div>`).join('');
-  const wrongOpts = sel.filter(s => !q.ans.includes(s)).map(s => `<div class="review-answer wrong-ans">✗ ${q.opts[s]}</div>`).join('');
-  const missedOpts = q.ans.filter(i => !sel.includes(i)).map(i => `<div class="review-answer missed-ans">↳ vergessen: ${q.opts[i]}</div>`).join('');
+  const qTr = trText(q.q);
+  const ans = (cls, prefix, i) => {
+    const optTr = trText(q.opts[i]);
+    return `<div class="review-answer ${cls}"><span lang="de" dir="auto">${prefix} ${q.opts[i]}</span>${optTr ? `<span class="opt-trans" dir="auto">${optTr}</span>` : ''}</div>`;
+  };
+  const correctOpts = q.ans.map(i => ans('correct-ans', '✓', i)).join('');
+  const wrongOpts = sel.filter(s => !q.ans.includes(s)).map(s => ans('wrong-ans', '✗', s)).join('');
+  const missedOpts = q.ans.filter(i => !sel.includes(i)).map(i => ans('missed-ans', `↳ ${t('forgotten')}:`, i)).join('');
   const mark = { correct:'✓', partial:'◐', wrong:'✗' }[status];
   return `<div class="review-item">
-    <div class="review-q"><span class="status-icon ${status}">${mark}</span><span class="q-category ${getCatClass(q.cat)}">${q.cat}</span>${q.q}${status === 'partial' ? '<span class="status-note"> – teilweise richtig</span>' : ''}</div>
+    <div class="review-q"><span class="status-icon ${status}">${mark}</span><span class="q-category ${getCatClass(q.cat)}">${catName(q.cat)}</span><span lang="de" dir="auto">${q.q}</span>${status === 'partial' ? `<span class="status-note"> – ${t('partialNote')}</span>` : ''}</div>
+    ${qTr ? `<div class="q-trans sm" dir="auto">${qTr}</div>` : ''}
     ${correctOpts}${wrongOpts}${missedOpts}
   </div>`;
 }
@@ -1756,30 +1929,28 @@ function renderResults() {
     const r = state.examResult;
     const ok = r.passed ? 'pass' : 'fail';
     mainHTML = `<div class="results-card">
-      ${scoreRingHTML(r.totalScore / 18, r.passed ? 'var(--green)' : 'var(--red)', `${r.totalScore}/18`, 'Punkte')}
-      <div class="results-stamp ${ok}">${r.passed ? 'Bestanden!' : 'Nicht bestanden'}</div>
-      <p class="results-sub">${r.passed
-        ? (r.passBy12 ? 'Du hast ≥ 12 Punkte erreicht.' : 'Du hast ≥ 50 % in jedem Teilgebiet erreicht.')
-        : 'Notwendig: ≥ 12 Punkte gesamt ODER ≥ 3/6 (50 %) in jedem Teilgebiet.'}</p>
+      ${scoreRingHTML(r.totalScore / 18, r.passed ? 'var(--green)' : 'var(--red)', `${r.totalScore}/18`, t('points'))}
+      <div class="results-stamp ${ok}">${r.passed ? t('passed') : t('failed')}</div>
+      <p class="results-sub">${r.passed ? (r.passBy12 ? t('passBy12') : t('passBy50')) : t('failRule')}</p>
       <div class="topic-scores-section">${topicRowsHTML(r, r.cats || ['Geschichte','Demokratie', state.examBundesland])}</div>
       ${statsHTML(correctCount, partialCount, wrongCount)}
       <div class="btn-row center">
-        <button type="button" class="btn btn-primary" onclick="startExam()">${icon('loop', 18)} Neue Prüfung</button>
-        <button type="button" class="btn" onclick="goHome()">${icon('back', 18)} Startseite</button>
+        <button type="button" class="btn btn-primary" onclick="startExam()">${icon('loop', 18)} ${t('newExam')}</button>
+        <button type="button" class="btn" onclick="goHome()">${icon('back', 18)} ${t('toHome')}</button>
       </div>
     </div>`;
   } else {
     const pct = Math.round(state.score / total * 100);
     const passed = pct >= 50;
-    const grade = pct >= 90 ? 'Ausgezeichnet!' : pct >= 75 ? 'Sehr gut!' : pct >= 50 ? 'Bestanden!' : 'Weiter üben!';
+    const grade = pct >= 90 ? t('grade90') : pct >= 75 ? t('grade75') : pct >= 50 ? t('grade50') : t('grade0');
     mainHTML = `<div class="results-card">
       ${scoreRingHTML(pct / 100, passed ? 'var(--green)' : 'var(--red)', `${pct}%`, `${state.score}/${total}`)}
       <div class="results-stamp ${passed ? 'pass' : 'fail'}">${grade}</div>
-      <p class="results-sub">${passed ? 'Du hast den Übungstest gut abgeschlossen!' : 'Du brauchst mindestens 50 % zum Bestehen.'}</p>
+      <p class="results-sub">${passed ? t('subPassed') : t('subFailed')}</p>
       ${statsHTML(correctCount, partialCount, wrongCount, total)}
       <div class="btn-row center">
-        <button type="button" class="btn btn-primary" onclick="startQuiz()">${icon('loop', 18)} Nochmal</button>
-        <button type="button" class="btn" onclick="goHome()">${icon('back', 18)} Startseite</button>
+        <button type="button" class="btn btn-primary" onclick="startQuiz()">${icon('loop', 18)} ${t('again')}</button>
+        <button type="button" class="btn" onclick="goHome()">${icon('back', 18)} ${t('toHome')}</button>
       </div>
     </div>`;
   }
@@ -1787,41 +1958,42 @@ function renderResults() {
   const reviewItems = state.answers.filter(a => a.status !== 'correct')
     .map(a => reviewItemHTML(state.questions[a.qIdx], a)).join('');
 
-  return mainHTML + (reviewItems ? `<h3 class="section-h3">Zum Nachlernen:</h3>${reviewItems}` : '');
+  return mainHTML + (reviewItems ? `<h3 class="section-h3">${t('reviewTitle')}</h3>${reviewItems}` : '');
 }
 
 function formatDate(iso) {
   const d = new Date(iso);
-  return d.toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'})
-    + ' · ' + d.toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'});
+  const locale = langMeta().locale;
+  return d.toLocaleDateString(locale, {day:'2-digit',month:'2-digit',year:'numeric'})
+    + ' · ' + d.toLocaleTimeString(locale, {hour:'2-digit',minute:'2-digit'});
 }
 
 function renderHistory() {
   const history = loadHistory();
   const head = (sub) => `<div class="page-head">
-    <button type="button" class="btn-icon-sq" onclick="goHome()" aria-label="Zurück zur Startseite">${icon('back', 20)}</button>
-    <div><h1 class="page-title">Testergebnisse</h1>${sub ? `<p class="page-sub">${sub}</p>` : ''}</div>
+    <button type="button" class="btn-icon-sq" onclick="goHome()" aria-label="${t('backHome')}">${icon('back', 20)}</button>
+    <div><h1 class="page-title">${t('historyTitle')}</h1>${sub ? `<p class="page-sub">${sub}</p>` : ''}</div>
   </div>`;
 
   if(history.length === 0) return `
     ${head('')}
     <div class="results-card">
-      <p class="empty-text">Noch keine Tests absolviert.</p>
-      <button type="button" class="btn" onclick="goHome()">${icon('back', 18)} Zurück</button>
+      <p class="empty-text">${t('noTests')}</p>
+      <button type="button" class="btn" onclick="goHome()">${icon('back', 18)} ${t('back')}</button>
     </div>`;
 
   const items = history.map(h => {
     let badgeHTML;
     if(h.mode === 'exam' && h.examResult) {
-      badgeHTML = `<span class="hist-badge ${h.examResult.passed?'pass':'fail'}">${h.examResult.passed?'Bestanden':'Nicht bestanden'}</span>`;
+      badgeHTML = `<span class="hist-badge ${h.examResult.passed?'pass':'fail'}">${h.examResult.passed ? t('passedPlain') : t('failed')}</span>`;
     } else {
       badgeHTML = `<span class="hist-score">${h.score}/${h.total} · ${Math.round(h.score / h.total * 100)}%</span>`;
     }
     return `<button type="button" class="hist-item" onclick="showHistoryDetail(${h.id})">
       <span class="mini-icon ${h.mode}">${icon(MODE_ICONS[h.mode] || 'list', 22)}</span>
       <span class="grow">
-        <span class="hist-title">${MODE_LABELS[h.mode] || h.mode}</span>
-        <span class="meta">${formatDate(h.date)} · ${h.total} Fragen</span>
+        <span class="hist-title">${t('mode_' + h.mode)}</span>
+        <span class="meta">${formatDate(h.date)} · ${t('nQuestions', { n: h.total })}</span>
       </span>
       ${badgeHTML}
       <span class="chev">${icon('chev', 18)}</span>
@@ -1829,11 +2001,11 @@ function renderHistory() {
   }).join('');
 
   return `
-    ${head(`${history.length} gespeicherte Tests`)}
+    ${head(t('savedTests', { n: history.length }))}
     ${items}
     <div class="btn-row center">
-      <button type="button" class="btn" onclick="goHome()">${icon('back', 18)} Zurück</button>
-      <button type="button" class="btn btn-danger" onclick="if(confirm('Alle Ergebnisse löschen?')){clearHistory();goHome();}">${icon('trash', 18)} Verlauf löschen</button>
+      <button type="button" class="btn" onclick="goHome()">${icon('back', 18)} ${t('back')}</button>
+      <button type="button" class="btn btn-danger" onclick="if(confirm(t('confirmClearHistory'))){clearHistory();goHome();}">${icon('trash', 18)} ${t('clearHistory')}</button>
     </div>`;
 }
 
@@ -1845,8 +2017,8 @@ function renderHistoryDetail() {
   if(h.mode === 'exam' && h.examResult) {
     const r = h.examResult;
     summaryHTML = `
-      <div class="summary-big">${r.totalScore}/18 Punkte</div>
-      <div class="results-stamp sm ${r.passed?'pass':'fail'}">${r.passed?'Bestanden':'Nicht bestanden'}</div>
+      <div class="summary-big">${t('pointsOf18', { n: r.totalScore })}</div>
+      <div class="results-stamp sm ${r.passed?'pass':'fail'}">${r.passed ? t('passedPlain') : t('failed')}</div>
       <div class="topic-scores-section">${topicRowsHTML(r, r.cats || Object.keys(r.topicScores || {}))}</div>`;
   } else {
     summaryHTML = `
@@ -1861,25 +2033,27 @@ function renderHistoryDetail() {
 
   return `
     <div class="page-head">
-      <button type="button" class="btn-icon-sq" onclick="showHistory()" aria-label="Zurück zu den Testergebnissen">${icon('back', 20)}</button>
+      <button type="button" class="btn-icon-sq" onclick="showHistory()" aria-label="${t('backToHistory')}">${icon('back', 20)}</button>
       <div>
-        <h1 class="page-title sm">${MODE_LABELS[h.mode] || h.mode}</h1>
+        <h1 class="page-title sm">${t('mode_' + h.mode)}</h1>
         <p class="page-sub">${formatDate(h.date)}</p>
       </div>
     </div>
     <div class="results-card">${summaryHTML}</div>
-    <h3 class="section-h3">Alle Antworten (${(h.answers||[]).length}):</h3>
+    <h3 class="section-h3">${t('allAnswers', { n: (h.answers||[]).length })}</h3>
     ${reviewItems}
   `;
 }
 
+// The legal texts stay German (Austrian law); other languages get a short notice
 function renderLegal() {
   return `
     <div class="page-head">
-      <button type="button" class="btn-icon-sq" onclick="goHome()" aria-label="Zurück zur Startseite">${icon('back', 20)}</button>
-      <div><h1 class="page-title">Impressum &amp; Datenschutz</h1></div>
+      <button type="button" class="btn-icon-sq" onclick="goHome()" aria-label="${t('backHome')}">${icon('back', 20)}</button>
+      <div><h1 class="page-title">${t('legalTitle')}</h1></div>
     </div>
-    <div class="legal-card">
+    ${t('legalNote') ? `<p class="callout lang-note">${t('legalNote')}</p>` : ''}
+    <div class="legal-card" lang="de" dir="ltr">
       <h2>Impressum</h2>
       <p>Offenlegung gemäß § 25 Mediengesetz</p>
       <h3>Medieninhaber</h3>
@@ -1888,13 +2062,13 @@ function renderLegal() {
       <h3>Grundlegende Richtung</h3>
       <p>Private, nicht-kommerzielle Lernhilfe zur Vorbereitung auf die österreichische Staatsbürgerschaftsprüfung.</p>
       <h3>Haftungsausschluss</h3>
-      <p>Dies ist kein offizielles Angebot einer Behörde. Die Fragen stammen von <a href="https://staatsbuergerschaft.com/" target="_blank" rel="noopener">staatsbuergerschaft.com</a>; für Richtigkeit und Vollständigkeit wird keine Gewähr übernommen. Für Inhalte externer Links sind ausschließlich deren Betreiber verantwortlich.</p>
+      <p>Dies ist kein offizielles Angebot einer Behörde. Die Fragen stammen von <a href="https://staatsbuergerschaft.com/" target="_blank" rel="noopener">staatsbuergerschaft.com</a>; für Richtigkeit und Vollständigkeit wird keine Gewähr übernommen. Übersetzungen dienen nur als Lernhilfe und können Fehler enthalten. Für Inhalte externer Links sind ausschließlich deren Betreiber verantwortlich.</p>
 
       <h2>Datenschutz</h2>
       <p class="callout">Keine Cookies, kein Tracking, keine Werbung – und deshalb auch kein Cookie-Banner.</p>
 
       <h3>Lokale Speicherung im Browser</h3>
-      <p>Deine Testergebnisse, der Fehlerspeicher und deine Wahl zwischen hellem und dunklem Design werden ausschließlich lokal in deinem Browser (localStorage) gespeichert und nie an uns oder Dritte übertragen. Diese Speicherung ist für die von dir genutzten Funktionen unbedingt erforderlich (§ 165 Abs. 3 TKG 2021) und kann jederzeit gelöscht werden:</p>
+      <p>Deine Testergebnisse, der Fehlerspeicher sowie deine Wahl von Sprache und Design werden ausschließlich lokal in deinem Browser (localStorage) gespeichert und nie an uns oder Dritte übertragen. Diese Speicherung ist für die von dir genutzten Funktionen unbedingt erforderlich (§ 165 Abs. 3 TKG 2021) und kann jederzeit gelöscht werden:</p>
       <button type="button" class="btn btn-danger" onclick="if(confirm('Alle lokal gespeicherten Ergebnisse und den Fehlerspeicher löschen?')){clearLocalData();}">${icon('trash', 18)} Lokale Daten löschen</button>
 
       <h3>Hosting</h3>
@@ -1929,7 +2103,10 @@ function startPractice() {
   if(state.mode === 'exam' || state.mode === 'review') state.mode = 'all';
   startQuiz();
 }
-function clearLocalData() { localStorage.removeItem('theme'); clearHistory(); clearWrongBank(); }
+function clearLocalData() {
+  ['theme', 'lang', 'showTranslation'].forEach(k => localStorage.removeItem(k));
+  clearHistory(); clearWrongBank();
+}
 
 // Legal page lives at #rechtliches so the footer link and browser back button work
 function syncHash() {
@@ -1942,15 +2119,15 @@ window.addEventListener('hashchange', syncHash);
 // THEME
 // ============================================================
 const THEME_COLORS = { light:'#fdf3e1', dark:'#17142a' };
-function applyTheme(t) {
-  document.documentElement.dataset.theme = t;
-  document.querySelector('meta[name="theme-color"]').setAttribute('content', THEME_COLORS[t]);
-  document.getElementById('theme-switch').setAttribute('aria-checked', String(t === 'dark'));
+function applyTheme(th) {
+  document.documentElement.dataset.theme = th;
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', THEME_COLORS[th]);
+  document.getElementById('theme-switch').setAttribute('aria-checked', String(th === 'dark'));
 }
 function toggleTheme() {
-  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('theme', t); } catch(e) {}
-  applyTheme(t);
+  const th = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', th); } catch(e) {}
+  applyTheme(th);
 }
 // Follow the system setting until the user picks a theme with the switch
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
@@ -1962,21 +2139,29 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
 // INIT
 applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 if(location.hash === '#rechtliches') state.screen = 'legal';
-render();
+{
+  // Language: ?lang= in the URL wins, then the saved choice, then German
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  let savedLang = null;
+  try { savedLang = localStorage.getItem('lang'); } catch(e) {}
+  setLang(STRINGS[urlLang] ? urlLang : STRINGS[savedLang] ? savedLang : 'de');
+  // The footer comes after this script, so translate it once the page is parsed
+  document.addEventListener('DOMContentLoaded', applyLangToDocument);
+}
 </script>
 
 <footer class="site-footer">
   <div class="kaiserschmarrn-card">
-    <span class="thanks-sticker">Danke!</span>
-    <div class="kaiserschmarrn-title">Kauf mir einen Kaiserschmarrn!</div>
-    <p class="kaiserschmarrn-sub">
+    <span class="thanks-sticker" data-i18n="footer_thanks">Danke!</span>
+    <div class="kaiserschmarrn-title" data-i18n="footer_title">Kauf mir einen Kaiserschmarrn!</div>
+    <p class="kaiserschmarrn-sub" data-i18n="footer_sub">
       Dieses Tool ist kostenlos und werbefrei – gebaut von einem Menschen, der selbst für die Staatsbürgerschaft lernt.
       Wenn's hilft, wäre ein Kaiserschmarrn nett.
     </p>
     <div class="footer-links">
       <a class="footer-link paypal" href="https://www.paypal.me/AGrek152" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.59 3.025-2.566 6.243-8.558 6.243H9.824l-1.35 8.56h3.51l.87-5.505h2.037c4.065 0 6.502-2.426 7.33-6.01z"/></svg>
-        PayPal spenden
+        <span data-i18n="footer_paypal">PayPal spenden</span>
       </a>
       <a class="footer-link linkedin" href="https://www.linkedin.com/in/aleksandr-grek-79137b1a8/" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -1984,10 +2169,10 @@ render();
       </a>
     </div>
   </div>
-  <nav class="footer-legal" aria-label="Rechtliches"><a href="#rechtliches">Impressum &amp; Datenschutz</a></nav>
+  <nav class="footer-legal" aria-label="Rechtliches"><a href="#rechtliches" data-i18n="footer_legal">Impressum &amp; Datenschutz</a></nav>
   <div class="footer-credits">
-    Fragen von <a href="https://staatsbuergerschaft.com/" target="_blank" rel="noopener">staatsbuergerschaft.com</a>
-    · Gebaut in Wien <span class="at-flag" role="img" aria-label="Österreich"></span>
+    <span data-i18n="footer_credits">Fragen von <a href="https://staatsbuergerschaft.com/" target="_blank" rel="noopener">staatsbuergerschaft.com</a> · Gebaut in Wien</span>
+    <span class="at-flag" role="img" aria-label="Österreich"></span>
   </div>
 </footer>
 </body>

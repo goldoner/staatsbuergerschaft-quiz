@@ -20,6 +20,8 @@ Topics include Austrian history, democracy, federal structure, and state-specifi
 - Playful cartoon-style UI with light / dark switch (follows the system until toggled), fully responsive
 - No cookies, no tracking — results stay in the browser's localStorage
 - Fonts self-hosted in `fonts/` (no requests to Google)
+- 12 languages (German + English, Turkish, BKS, Romanian, Polish, Hungarian, Albanian, Ukrainian, Russian, Arabic, Persian) with right-to-left layout for Arabic/Persian; each language has its own URL (`?lang=xx`) and hreflang tags
+- Optional question translations shown under the original German text (`i18n/questions/<code>.json`, German text → translation)
 - Impressum & Datenschutz page at `#rechtliches`
 - No backend — one HTML file plus fonts, works offline
 
