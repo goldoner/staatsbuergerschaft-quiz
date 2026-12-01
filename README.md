@@ -17,12 +17,17 @@ Topics include Austrian history, democracy, federal structure, and state-specifi
 - All 9 Bundesländer question sets
 - Exam-mode simulation with real pass/fail thresholds
 - Wrong-answer memory for targeted practice
-- Dark UI, fully responsive
-- No backend — single HTML file, works offline
+- Playful cartoon-style UI, fully responsive
+- No cookies, no tracking — results stay in the browser's localStorage
+- Fonts self-hosted in `fonts/` (no requests to Google)
+- Impressum & Datenschutz page at `#rechtliches`
+- No backend — one HTML file plus fonts, works offline
 
 ## Usage
 
 Open `index.html` in any browser, or visit the live site above.
+
+Fonts: Lilita One and Rubik, both under the SIL Open Font License (see `fonts/`).
 
 ## License
 
