@@ -23,4 +23,10 @@
     Cache-Control = "public, max-age=604800"
 
 # Primary domain: staatsbuergerschaftstest.at (set in Netlify > Domain management).
-# Netlify itself 301-redirects www and the old *.netlify.app address to it.
+# Netlify 301-redirects www itself; the old netlify.app address is redirected here
+# so search engines see a single site.
+[[redirects]]
+  from = "https://staatsbuergerschaft-quiz-at.netlify.app/*"
+  to = "https://staatsbuergerschaftstest.at/:splat"
+  status = 301
+  force = true
