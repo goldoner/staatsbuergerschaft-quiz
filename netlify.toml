@@ -22,10 +22,5 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# Old netlify.app subdomain stays primary until a custom domain is set up.
-# When adding one, redirect here, e.g.:
-# [[redirects]]
-#   from = "https://staatsbuergerschaft-quiz-at.netlify.app/*"
-#   to = "https://<your-domain>/:splat"
-#   status = 301
-#   force = true
+# Primary domain: staatsbuergerschaftstest.at (set in Netlify > Domain management).
+# Netlify itself 301-redirects www and the old *.netlify.app address to it.

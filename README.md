@@ -2,7 +2,7 @@
 
 A personal project built to better prepare for the Austrian Citizenship Test (*Staatsbürgerschaftsprüfung*).
 
-**Live:** [staatsbuergerschaft-quiz-at.netlify.app](https://staatsbuergerschaft-quiz-at.netlify.app/)
+**Live:** [staatsbuergerschaftstest.at](https://staatsbuergerschaftstest.at/)
 
 ---
 
