@@ -1599,7 +1599,11 @@ function t(key, vars) {
 // Topics are translated; Bundesländer keep their official German names
 function catName(cat) { return cat === 'Geschichte' || cat === 'Demokratie' ? t('topic_' + cat) : cat; }
 function hasTranslations() { return lang !== 'de' && Object.keys(questionTr).length > 0; }
-function trText(text) { return hasTranslations() && showTranslation ? questionTr[text] : undefined; }
+function trText(text) {
+  if(!hasTranslations() || !showTranslation) return undefined;
+  const tr = questionTr[text];
+  return tr && tr !== text ? tr : undefined;   // skip e.g. bare years that read the same
+}
 function langMeta() { return LANGS.find(l => l.code === lang); }
 
 function applyLangToDocument() {
