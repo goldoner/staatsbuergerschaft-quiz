@@ -10,9 +10,54 @@
 <meta property="og:title" content="Staatsbürgerschaftsprüfung Übungstest – Alle Bundesländer">
 <meta property="og:description" content="Kostenloser interaktiver Übungstest für die österreichische Staatsbürgerschaftsprüfung. Alle Bundesländer, Prüfungssimulation, Fehlerspeicher.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://staatsbuergerschaft-quiz-at.netlify.app/">
+<meta property="og:site_name" content="Staatsbürgerschaftsprüfung Übungstest">
+<meta property="og:locale" content="de_AT">
+<meta property="og:image" content="https://staatsbuergerschaft-quiz-at.netlify.app/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Staatsbürgerschaftsprüfung Österreich – Übungstest mit Beispielfrage">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Staatsbürgerschaftsprüfung Übungstest – Alle Bundesländer">
+<meta name="twitter:description" content="Kostenloser interaktiver Übungstest für die österreichische Staatsbürgerschaftsprüfung. Alle Bundesländer, Prüfungssimulation, Fehlerspeicher.">
+<meta name="twitter:image" content="https://staatsbuergerschaft-quiz-at.netlify.app/img/og-image.png">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="vWxtaCH0qX7htNhgc0pc7RpcKVQuh9KarUvUYCUqy74" />
+<link rel="canonical" href="https://staatsbuergerschaft-quiz-at.netlify.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#fdf3e1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://staatsbuergerschaft-quiz-at.netlify.app/#website",
+      "url": "https://staatsbuergerschaft-quiz-at.netlify.app/",
+      "name": "Staatsbürgerschaftsprüfung Übungstest",
+      "inLanguage": "de-AT"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Staatsbürgerschaftsprüfung Übungstest – Alle Bundesländer",
+      "url": "https://staatsbuergerschaft-quiz-at.netlify.app/",
+      "description": "Kostenloser Übungstest für die österreichische Staatsbürgerschaftsprüfung mit Fragen zu Geschichte, Demokratie und allen 9 Bundesländern sowie einer Prüfungssimulation mit offiziellen Bestehensbedingungen.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "de-AT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@type": "Person", "name": "Aleksandr Grek" },
+      "about": [
+        { "@type": "Thing", "name": "Staatsbürgerschaftsprüfung" },
+        { "@type": "Country", "name": "Österreich" }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preload" href="fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -166,7 +211,7 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
 
 /* Category cards */
 .categories { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-bottom: 30px; }
-.categories.states { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.categories.states { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 .cat-card {
   position:relative; display:flex; align-items:center; gap:14px; text-align:left;
   padding: 14px 16px; cursor:pointer; user-select:none;
@@ -196,7 +241,7 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
   display:grid; place-items:center; font-family: var(--display); font-size: 1.15rem;
 }
 .cat-info { display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0; }
-.cat-name { font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+.cat-name { font-size: 1.05rem; font-weight: 700; line-height: 1.25; hyphens: manual; overflow-wrap: anywhere; }
 .cat-sub { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.3; }
 .cat-badge {
   margin-top: 3px; padding: 1px 9px; border: 2px solid var(--line); border-radius: 999px;
@@ -428,6 +473,18 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
   border: var(--bw) solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); font-weight: 600;
 }
 
+/* Static intro for search engines, shown on the home screen only */
+.about { max-width: 860px; margin: 72px auto 0; padding: 0 20px; }
+.about .section-title { margin-bottom: 18px; }
+.about-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.about-item {
+  background: var(--card-soft); border: var(--bw) solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); padding: 18px;
+}
+.about-item h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+.about-item p { font-size: 0.92rem; color: var(--ink-soft); }
+body:not([data-screen="home"]) .about { display:none; }
+
 /* Footer */
 .site-footer { margin-top: 80px; padding: 40px 20px 48px; text-align:center; border-top: var(--bw) dashed var(--ink-soft); }
 .kaiserschmarrn-card {
@@ -478,11 +535,30 @@ h1 { display:flex; flex-direction:column; align-items:center; gap:14px; font-wei
   .option { padding: 10px 12px; gap: 12px; }
   .mode-btn { font-size: 0.85rem; padding: 0 8px; }
   .topic-score-row .q-category { min-width: 96px; }
+  .categories.states { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .cat-card.state .cat-name { font-size: 0.95rem; }
 }
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
+<section class="about" aria-labelledby="about-title">
+  <h2 class="section-title" id="about-title">So läuft die Staatsbürgerschaftsprüfung ab</h2>
+  <div class="about-grid">
+    <div class="about-item">
+      <h3>18 Fragen, 3 Teilgebiete</h3>
+      <p>Je 6 Fragen zur Geschichte Österreichs, zur demokratischen Ordnung und zu deinem Bundesland. Manche Fragen haben mehrere richtige Antworten.</p>
+    </div>
+    <div class="about-item">
+      <h3>Wann hat man bestanden?</h3>
+      <p>Mit mindestens 12 Punkten insgesamt oder mindestens der Hälfte der Punkte in jedem der drei Teilgebiete. Teilweise richtige Antworten zählen, solange keine falsche Option angekreuzt ist.</p>
+    </div>
+    <div class="about-item">
+      <h3>Alle Fragen, alle Bundesländer</h3>
+      <p>Über 600 Fragen für Wien, Niederösterreich, Burgenland, Oberösterreich, Steiermark, Kärnten, Salzburg, Tirol und Vorarlberg – kostenlos, ohne Anmeldung und ohne Werbung.</p>
+    </div>
+  </div>
+</section>
 
 <script>
 // ============================================================
@@ -1400,6 +1476,7 @@ function render() {
   const screenChanged = lastView.split(':')[0] !== state.screen;
   app.classList.toggle('enter', view !== lastView);
   lastView = view;
+  document.body.dataset.screen = state.screen;
   if(state.screen==='home') app.innerHTML = renderHome();
   else if(state.screen==='quiz') app.innerHTML = renderQuiz();
   else if(state.screen==='results') app.innerHTML = renderResults();
@@ -1414,7 +1491,7 @@ function catCardHTML(cat, visual, sub, extraClass = '') {
   return `<button type="button" class="cat-card ${extraClass} ${active?'active':''}" aria-pressed="${active}" onclick="toggleCat('${cat}')">
     ${visual}
     <span class="cat-info">
-      <span class="cat-name">${cat}</span>
+      <span class="cat-name">${cat.replace('österreich', '&shy;österreich')}</span>
       ${sub ? `<span class="cat-sub">${sub}</span>` : ''}
       <span class="cat-badge ${getCatClass(cat)}">${countCat(cat)} Fragen</span>
     </span>

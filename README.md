@@ -29,6 +29,14 @@ Open `index.html` in any browser, or visit the live site above.
 
 Fonts: Lilita One and Rubik, both under the SIL Open Font License (see `fonts/`).
 
+## Deployment & SEO
+
+Deployed on Netlify from this repo. `netlify.toml` sets security headers (CSP etc.) and caching;
+`404.html` is served for unknown paths. Search: `robots.txt`, `sitemap.xml`, canonical URL,
+Open Graph share image (`img/og-image.png`), JSON-LD structured data and a web app manifest.
+If the domain changes, update the URLs in `index.html` (canonical, og:*, JSON-LD), `robots.txt`
+and `sitemap.xml`.
+
 ## License
 
 MIT

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://staatsbuergerschaft-quiz-at.netlify.app/sitemap.xml
